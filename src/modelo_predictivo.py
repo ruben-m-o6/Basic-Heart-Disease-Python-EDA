@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix
+import joblib
 
 class ModeloCardio:
     def __init__(self):
@@ -60,6 +61,13 @@ class ModeloCardio:
         prediccion= self.modelo.predict(datos_paciente)[0]
         
         if prediccion==1:
-            print("paciente enfermo")
+            return "paciente enfermo"
         else:
-            print("paciente sano")
+            return "paciente sano"
+            
+    def guardar_modelo(self, nombre="modelo_cardio.pkl"):
+        if self.entrenando:
+            joblib.dump(self, nombre)
+            print("se ha guardado el modelo con exito")
+        else:
+            print("entra el modelo")
