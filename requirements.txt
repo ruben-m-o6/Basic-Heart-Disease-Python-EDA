@@ -1,6 +1,14 @@
+fastapi
+uvicorn
+pydantic
 pandas
 numpy
+scikit-learn
+joblib
 matplotlib
 seaborn
-scikit-learn
 jupyter
+jupyterlab
+requests
+python-dotenv
+gunicorn

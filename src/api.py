@@ -2,9 +2,12 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import joblib
 import pandas as pd
+import uvicorn
+import sys
+from pathlib import Path
 
 
-# 1. Cargamos el modelo (que es una instancia de tu clase)
+# 1. Cargamos el modelo 
 modelo_cargado = joblib.load('modelo_cardio.pkl')
 
 # 2. El formulario que pedirá la API
@@ -33,8 +36,6 @@ def home():
 
 @app.post("/predecir", tags=["Prediccion"])
 def predecir(p: DatosPaciente):
-    # USAMOS TU FUNCIÓN ORIGINAL DE LA CLASE
-    # No hace falta crear el DataFrame aquí, porque TU CLASE ya lo hace dentro
     resultado = modelo_cargado.predecir_paciente(
         edad=p.edad, 
         imc=p.imc, 
@@ -46,3 +47,10 @@ def predecir(p: DatosPaciente):
     
     # Devolvemos lo que tu función diga ("paciente enfermo" o "paciente sano")
     return {"resultado": resultado, "fiabilidad": "72%"}
+
+
+if __name__ == "__main__":
+    script_dir = Path(__file__).resolve().parent
+    sys.path.insert(0, str(script_dir))
+    uvicorn.run("api:app", host="127.0.0.1", port=8000, reload=True)
+
